@@ -50,7 +50,8 @@ jobs:
     if: >-
       github.event_name == 'pull_request' &&
       github.event.pull_request.head.repo.full_name == github.repository &&
-      github.head_ref != 'preview'
+      github.head_ref != 'preview' &&
+      github.actor != 'dependabot[bot]'
     runs-on: ubuntu-latest
     concurrency:
       group: shared-preview-branch
