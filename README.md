@@ -13,7 +13,7 @@ your Google credentials.
 
 ## Quickstart
 
-Prereqs: Node 20+, pnpm 10, a Neon Postgres DB, Google Cloud OAuth clients
+Prereqs: Node 26+, pnpm 10, a Neon Postgres DB, Google Cloud OAuth clients
 (see `docs/deploy.md` step 1).
 
 ```bash

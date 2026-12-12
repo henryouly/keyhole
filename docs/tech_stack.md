@@ -5,15 +5,15 @@ Monorepo `api/` + `web/` on one Vercel project. Hybrid: tRPC for dashboard (admi
 REST + Zod + OpenAPI for agents. Single user, free tier.
 
 ## Components (as built)
-- **API:** Hono 4 on Vercel Functions (`api/vercel-entry.ts` via `hono/vercel`,
-  Node 24), TypeScript strict. `secureHeaders()` on all responses.
+- **API:** Hono 5 on Vercel Functions (`api/vercel-entry.ts` via `@hono/vercel`,
+  Node 26), TypeScript strict. `secureHeaders()` on all responses.
   - `/trpc/*` — tRPC 11 (fetch adapter), superjson, better-auth cookie gate.
   - `/api/v1/*` — Hono REST, `@hono/zod-validator`, Bearer `kh_live_*` gate.
   - `/api/openapi.json` — hand-built 3.1 doc; request bodies/query shapes
     generated from the live Zod schemas (`z.toJSONSchema`); spec↔routes
     conformance enforced by test.
   - `/api/health` — static `{ ok, service, phase }` liveness probe.
-- **Web:** Vite 6 + React + Tailwind (shadcn deferred — not yet used), static
+- **Web:** Vite 8 + React + Tailwind (shadcn deferred — not yet used), static
   `web/dist`. Single-page App (login gate, connect card, keys, audit) +
   static `/privacy.html`, `/robots.txt`, and `/skill.md` (byte-copy of root
   `SKILL.md` via web prebuild; never edit the copy).
