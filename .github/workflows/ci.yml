@@ -43,3 +43,26 @@ jobs:
 
       - name: Test
         run: pnpm test
+
+  deploy-preview:
+    name: Push to Shared Preview Branch
+    needs: verify
+    if: >-
+      github.event_name == 'pull_request' &&
+      github.event.pull_request.head.repo.full_name == github.repository &&
+      github.head_ref != 'preview'
+    runs-on: ubuntu-latest
+    concurrency:
+      group: shared-preview-branch
+      cancel-in-progress: false
+    permissions:
+      contents: write
+    steps:
+      - name: Checkout PR head
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 0
+
+      - name: Force-push PR head to shared preview branch
+        run: git push --force origin HEAD:refs/heads/preview
