@@ -17,6 +17,6 @@
     "db:studio": "pnpm --filter ./api db:studio"
   },
   "devDependencies": {
-    "@biomejs/biome": "^2.6.11"
+    "@biomejs/biome": "^2.6.12"
   }
 }
